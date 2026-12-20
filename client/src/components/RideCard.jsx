@@ -1,0 +1,4 @@
+import { MapPin, CalendarDays, IndianRupee, CarFront } from 'lucide-react';
+export default function RideCard({ ride, actions }) {
+  return <article className="ride-card"><div className="ride-head"><span className={`status status-${ride.status}`}>{ride.status.replace('_',' ')}</span><span className="muted"><CalendarDays size={14}/> {new Date(ride.createdAt).toLocaleString()}</span></div><div className="route"><div><MapPin size={17}/><span><small>Pickup</small>{ride.pickup.address}</span></div><div><MapPin size={17}/><span><small>Destination</small>{ride.destination.address}</span></div></div><div className="ride-foot"><span><CarFront size={16}/>{ride.vehicleType}</span><strong><IndianRupee size={16}/>{ride.fare}</strong></div>{ride.driver && <p className="muted">Driver: {ride.driver.name || ride.driver}</p>}{actions && <div className="actions">{actions}</div>}</article>;
+}

@@ -1,0 +1,25 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import morgan from 'morgan';
+import authRoutes from './routes/auth.js';
+import rideRoutes from './routes/rides.js';
+import driverRoutes from './routes/driver.js';
+import adminRoutes from './routes/admin.js';
+import { notFound, errorHandler } from './middleware/error.js';
+
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: process.env.CLIENT_URL?.split(',') || 'http://localhost:5173' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(morgan('dev'));
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false }));
+app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'RideFlow API' }));
+app.use('/api/auth', authRoutes);
+app.use('/api/rides', rideRoutes);
+app.use('/api/driver', driverRoutes);
+app.use('/api/admin', adminRoutes);
+app.use(notFound);
+app.use(errorHandler);
+export default app;
